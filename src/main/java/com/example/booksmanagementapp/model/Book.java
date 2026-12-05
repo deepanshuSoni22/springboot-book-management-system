@@ -1,9 +1,6 @@
 package com.example.booksmanagementapp.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 @Entity
 public class Book {
@@ -11,21 +8,24 @@ public class Book {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
-
     private String name;
 
-    public Book() {}
+    private Boolean status;
 
-    public Book(Integer id, String name) {
-        this.id = id;
-        this.name = name;
+    public Book() {
     }
 
-    public int getId() {
+    public Book(Integer id, String name, Boolean status) {
+        this.id = id;
+        this.name = name;
+        this.status = status;
+    }
+
+    public Integer getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Integer id) {
         this.id = id;
     }
 
@@ -36,4 +36,13 @@ public class Book {
     public void setName(String name) {
         this.name = name;
     }
+
+    public Boolean getStatus() {
+        return status;
+    }
+
+    public void setStatus(Boolean status) {
+        this.status = status;
+    }
+
 }

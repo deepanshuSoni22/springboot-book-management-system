@@ -18,6 +18,7 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .cors(cors -> cors.disable())
                 .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/ws", "/ws/**").permitAll()
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/books",
